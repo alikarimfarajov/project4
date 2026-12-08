@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#10202c"/><stop offset="1" stop-color="#152a38"/></linearGradient><linearGradient id="card" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#202f3b"/><stop offset="1" stop-color="#111922"/></linearGradient></defs>
+  <rect width="720" height="440" fill="url(#bg)"/><circle cx="595" cy="70" r="135" fill="#38bdf8" opacity=".08"/><circle cx="100" cy="390" r="170" fill="#38bdf8" opacity=".05"/>
+  <rect x="142" y="82" width="436" height="276" rx="14" fill="url(#card)" stroke="#385064"/><rect x="142" y="82" width="436" height="38" rx="14" fill="#202c37"/>
+  <circle cx="164" cy="101" r="4" fill="#38bdf8"/><circle cx="180" cy="101" r="4" fill="#8b949e"/><circle cx="196" cy="101" r="4" fill="#8b949e"/>
+  <rect x="176" y="150" width="115" height="173" rx="7" fill="#172532"/><rect x="310" y="150" width="235" height="22" rx="5" fill="#38bdf8" opacity=".55"/>
+  <rect x="310" y="187" width="190" height="9" rx="4" fill="#8b949e" opacity=".45"/><rect x="310" y="207" width="210" height="9" rx="4" fill="#8b949e" opacity=".25"/>
+  <rect x="310" y="243" width="102" height="52" rx="7" fill="#38bdf8" opacity=".17"/><rect x="425" y="243" width="120" height="52" rx="7" fill="#8b949e" opacity=".12"/>
+  <text x="360" y="400" fill="#9baab8" font-family="monospace" font-size="13" text-anchor="middle">PROJECT IMAGE PLACEHOLDER</text>
+</svg>
