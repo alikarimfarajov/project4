@@ -8,7 +8,7 @@ A responsive personal portfolio built with semantic HTML, CSS and vanilla JavaSc
 .
 ├── index.html              # Home page
 ├── about.html              # Background, path, skills, how I work, experience
-├── projects.html           # Projects 1–4 and personal projects
+├── projects.html           # Personal projects and Projects 1–3
 ├── resume.html             # Printable resume (resume.html?print opens the print dialog)
 ├── play.html               # Mini-world game
 ├── css/style.css           # Theme, layout, responsive and print styles
@@ -19,10 +19,6 @@ A responsive personal portfolio built with semantic HTML, CSS and vanilla JavaSc
 ```
 
 The header and footer are repeated in each HTML file, so change them in all five.
-
-## Adding project details
-
-In `projects.html`, search for `coming soon` to find the projects that still need a title or description.
 
 ## The game
 

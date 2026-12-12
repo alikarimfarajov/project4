@@ -121,7 +121,8 @@ h3 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; letter-spacing: -.01
 /* Gaming photos */
 .game-photos { max-width: 780px; margin: 1.5rem auto 0; }
 .game-photos .card { overflow: hidden; }
-.game-photos figcaption { padding: .9rem 1.25rem; font-size: .9rem; }
+.game-photos figcaption { padding: 1rem 1.25rem 1.2rem; font-size: .9rem; line-height: 1.65; }
+.game-photos figcaption strong { display: block; margin-bottom: .2rem; color: var(--heading); font-size: 1rem; font-weight: 600; }
 
 /* Projects */
 .stack { display: grid; gap: 1.5rem; }
@@ -137,7 +138,7 @@ h3 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; letter-spacing: -.01
 .project-body h3 { margin-top: .8rem; font-size: clamp(1.4rem, 2.6vw, 1.9rem); font-weight: 700; }
 .project-body h3 + p { margin-top: .9rem; }
 .project-body p + p { margin-top: .9rem; }
-.project + .grid-3 { margin-top: 1.5rem; }
+.project + .grid-2 { margin-top: 1.5rem; }
 .specs { display: grid; gap: .75rem; margin-top: 1.5rem; }
 .specs div { display: flex; justify-content: space-between; gap: 1.5rem; padding-top: .75rem; border-top: 1px solid var(--border); font-size: .9rem; }
 .specs dd { color: var(--heading); font-weight: 600; text-align: right; }
