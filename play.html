@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07001d">
+  <meta name="description" content="A small browser game about the hobbies of Ali Karim Farajov: football, cooking, programming, travelling and gaming.">
+  <title>Play | Ali Karim Farajov</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+  <link rel="stylesheet" href="css/game.css">
+  <script src="js/game/core.js" defer></script>
+  <script src="js/game/scout.js" defer></script>
+  <script src="js/game/hub.js" defer></script>
+  <script src="js/game/stadium.js" defer></script>
+  <script src="js/game/kitchen.js" defer></script>
+  <script src="js/game/devlab.js" defer></script>
+  <script src="js/game/airport.js" defer></script>
+  <script src="js/game/arcade.js" defer></script>
+  <script src="js/game/engine.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header container">
+    <div class="header-inner">
+      <a class="brand" href="index.html">Ali Karim Farajov</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation"><span></span><span></span><span></span></button>
+      <nav class="site-nav" id="primary-navigation" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="resume.html">Resume</a>
+        <a href="play.html" aria-current="page">Play</a>
+        <a class="button" href="index.html#contact">Contact me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="hero play-hero">
+      <p class="label">Play</p>
+      <h1>Explore my hobbies</h1>
+      <p class="lede">Walk around the plaza, visit five places and earn a badge at each. A full run takes three to five minutes.</p>
+    </section>
+
+    <section class="game" id="game" tabindex="-1" aria-label="Mini-world game">
+      <div class="game-hud">
+        <div class="hud-badges"><span class="hud-label">Hobby Badges</span> <strong data-badge-count>0/5</strong>
+          <ul aria-hidden="true"><li data-badge="stadium" title="Football"></li><li data-badge="kitchen" title="Cooking"></li><li data-badge="devlab" title="Programming"></li><li data-badge="airport" title="Travelling"></li><li data-badge="arcade" title="Gaming"></li></ul></div>
+        <p class="hud-score"><span class="hud-label">Score</span> <strong data-score>0</strong></p>
+        <div class="hud-buttons">
+          <button type="button" data-exit disabled><span class="hud-long">Skip / Exit Mini-Game</span><span class="hud-short">Exit</span></button>
+          <button type="button" data-mute aria-pressed="false">Mute</button>
+        </div>
+      </div>
+      <div class="game-stage">
+        <canvas tabindex="0" aria-label="Game area. Move with WASD or the arrow keys, and press Space to act."></canvas>
+        <button class="game-prompt" type="button" data-prompt hidden></button>
+        <div class="game-terminal" data-terminal hidden></div>
+        <div class="game-modal" data-modal hidden></div>
+        <noscript><p class="game-noscript">This game needs JavaScript. Everything else on the site works without it.</p></noscript>
+      </div>
+      <p class="sr-only" aria-live="polite" data-live></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div>
+        <a class="brand" href="index.html">Ali Karim Farajov</a>
+        <p>Computer Science student at ADA University. Baku, Azerbaijan.</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <h2>Pages</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="resume.html">Resume</a></li>
+          <li><a href="play.html">Play</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Projects</h2>
+        <ul>
+          <li><a href="projects.html#control-deck">Control Deck</a></li>
+          <li><a href="projects.html#pull-up-bar">Smart Pull-up Bar</a></li>
+          <li><a href="projects.html#logic-gates">Logic Gates</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:karimfarajov@gmail.com">karimfarajov@gmail.com</a></li>
+          <li><a href="https://github.com/restdev" target="_blank" rel="noopener noreferrer">github.com/restdev</a></li>
+          <li><a href="https://github.com/alikarimfarajov/project4" target="_blank" rel="noopener noreferrer">This site’s source</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom"><span>© <span data-year>2026</span> Ali Karim Farajov</span><span>Built with HTML, CSS and JavaScript.</span></div>
+  </footer>
+</body>
+</html>

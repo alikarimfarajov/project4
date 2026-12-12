@@ -1,0 +1,98 @@
+/* Play page: HUD, stage, pop-ups and the Dev Lab terminal. Uses the variables in style.css. */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.play-hero { padding-top: clamp(2.5rem, 5vw, 4rem); }
+.play-hero h1 { font-size: clamp(2rem, 4.4vw, 3rem); }
+.play-hero .lede { margin-top: 1rem; }
+
+/* Our display rules would otherwise beat the hidden attribute */
+.game [hidden] { display: none !important; }
+
+/* The negative scroll margin trims the site-wide scroll-padding-top. */
+/* Sized so the HUD and stage fit on one screen */
+.game { width: min(100%, (100vh - 190px) * 1.6); min-width: min(100%, 640px); margin: 2.25rem auto 0; scroll-margin-top: -1.3rem; outline: none; border: 1px solid var(--border-strong); border-radius: 20px; overflow: hidden; background: var(--bg); box-shadow: 0 30px 110px rgba(140, 122, 240, .22); }
+.game-hud { display: flex; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; padding: .7rem 1rem; border-bottom: 1px solid var(--border); background: rgba(176, 164, 255, .06); font-size: .86rem; line-height: 1.4; }
+.game-hud strong { color: var(--heading); font-variant-numeric: tabular-nums; }
+.hud-badges { display: flex; align-items: center; gap: .5rem; }
+.hud-badges ul { display: flex; gap: .3rem; }
+.hud-badges li { width: 11px; height: 11px; border: 1px solid rgba(255, 255, 255, .45); border-radius: 50%; }
+.hud-buttons { display: flex; gap: .5rem; }
+.hud-buttons button, .game-button { min-height: 40px; padding: .4rem .9rem; border: 1px solid var(--border); border-radius: 10px; color: var(--heading); background: rgba(176, 164, 255, .1); font: 600 .82rem/1.3 var(--font); cursor: pointer; transition: background .2s ease, border-color .2s ease, opacity .2s ease; }
+.hud-buttons button:hover:not(:disabled), .game-button:hover { border-color: var(--border-strong); background: rgba(176, 164, 255, .2); }
+.hud-buttons button:disabled { opacity: .4; cursor: default; }
+.hud-buttons [data-mute] { min-width: 76px; }
+.hud-short { display: none; }
+
+.game-stage { position: relative; aspect-ratio: 960 / 600; overflow: hidden; }
+.is-portrait .game-stage { aspect-ratio: 480 / 680; }
+.game-stage canvas { display: block; width: 100%; height: 100%; outline: none; }
+.game-stage canvas:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+/* Only block touch scrolling on the canvas once a game has started. */
+.is-running canvas { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.game-prompt { position: absolute; bottom: 1.1rem; left: 50%; min-height: 46px; padding: .6rem 1.2rem; transform: translateX(-50%); border: 2px solid var(--game-color); border-radius: 12px; color: #fff; background: rgba(7, 0, 29, .92); box-shadow: 0 0 24px -4px var(--game-color); font: 600 .9rem/1.3 var(--font); white-space: nowrap; cursor: pointer; touch-action: manipulation; }
+.game-noscript { position: absolute; inset: 0; display: grid; place-items: center; padding: 2rem; text-align: center; }
+
+/* Pop-ups */
+.game-modal { position: absolute; z-index: 3; inset: 0; display: flex; padding: 1rem; overflow-y: auto; background: rgba(7, 0, 29, .78); }
+.game-card { width: min(100%, 500px); margin: auto; padding: clamp(1.25rem, 4vw, 2rem); border: 1px solid var(--game-color); border-radius: 16px; background: #130a30; box-shadow: 0 0 60px -14px var(--game-color); text-align: center; }
+.game-card .label { color: var(--game-color); font-size: .7rem; letter-spacing: .16em; }
+.game-card h2 { margin-top: .5rem; font-size: clamp(1.25rem, 3.4vw, 1.7rem); }
+.game-card-text { margin-top: .75rem; font-size: .92rem; line-height: 1.65; }
+.game-card-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin-top: .9rem; }
+.game-card-badges span { padding: .2rem .6rem; border: 1px solid var(--border); border-radius: 99px; color: rgba(255, 255, 255, .6); font-size: .74rem; }
+.game-card-badges .is-earned { border-color: var(--game-color); color: #fff; }
+.game-card-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1.25rem; }
+.game-button { display: inline-flex; align-items: center; min-height: 44px; touch-action: manipulation; }
+.game-button.is-primary { border-color: transparent; color: var(--on-accent); background: var(--accent); }
+.game-button.is-primary:hover { background: var(--accent-hover); }
+
+/* Dev Lab terminal */
+.game-terminal { --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; position: absolute; z-index: 2; inset: 0; width: min(100% - 1.5rem, 640px); height: fit-content; max-height: calc(100% - 1.5rem); margin: auto; padding: clamp(.8rem, 2.5vw, 1.4rem); overflow-y: auto; border: 1px solid #38bdf8; border-radius: 14px; background: #050b1c; box-shadow: 0 0 60px -14px #38bdf8; }
+/* No ligatures, so = and === stay distinct */
+.game-terminal, .game-terminal * { font-variant-ligatures: none !important; }
+.terminal-head { display: flex; justify-content: space-between; color: #38bdf8; font: 700 .8rem/1.4 var(--mono); }
+.terminal-track { height: 6px; margin-top: .55rem; overflow: hidden; border-radius: 3px; background: rgba(255, 255, 255, .12); }
+.terminal-bar { height: 100%; transform-origin: left; background: #22c55e; }
+.terminal-bar.is-low { background: #f59e0b; }
+.terminal-problem { margin-top: .75rem; color: #fff; font-size: .88rem; line-height: 1.5; }
+.terminal-code { margin: .7rem 0; padding: .6rem 0; overflow-x: auto; border-radius: 8px; background: rgba(255, 255, 255, .05); font: 400 .88rem/1.65 var(--mono); }
+.terminal-code code { display: block; width: max-content; min-width: 100%; padding: 0 .6rem; font: inherit; white-space: pre; }
+.terminal-code .is-fixed { background: rgba(34, 197, 94, .25); }
+.terminal-number { display: inline-block; width: 1.7em; color: rgba(255, 255, 255, .6); }
+.terminal-options { display: grid; gap: .5rem; }
+.terminal-option { display: flex; align-items: center; min-height: 44px; padding: .4rem .6rem; border: 1px solid rgba(56, 189, 248, .4); border-radius: 8px; color: #fff; background: rgba(56, 189, 248, .08); font: 400 .84rem/1.4 var(--mono); text-align: left; cursor: pointer; touch-action: manipulation; }
+.terminal-option:hover { background: rgba(56, 189, 248, .18); }
+.terminal-option code { font: inherit; overflow-wrap: anywhere; }
+.terminal-line { flex: none; margin-right: .7rem; color: #38bdf8; }
+.terminal-option.is-right { border-color: #22c55e; background: rgba(34, 197, 94, .28); }
+.terminal-option.is-wrong { border-color: #fb7185; background: rgba(251, 113, 133, .25); }
+
+@media (max-width: 720px) {
+  .game { min-width: 0; width: 100%; margin-top: 1.5rem; }
+  .game-hud { gap: .5rem; padding: .55rem .7rem; font-size: .78rem; }
+  .hud-long { display: none; }
+  .hud-short { display: inline; }
+  .hud-badges .hud-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .hud-badges li { width: 9px; height: 9px; }
+  .hud-buttons button { min-height: 44px; padding-inline: .7rem; }
+  .hud-buttons [data-mute] { min-width: 64px; }
+  .terminal-code { font-size: .7rem; }
+  .terminal-code code { padding: 0 .4rem; }
+  .terminal-option { font-size: .72rem; }
+  .terminal-problem { font-size: .82rem; }
+}
+
+/* Phones held sideways: let the header scroll away and fit the game to the height */
+@media (max-height: 500px) and (orientation: landscape) {
+  .site-header { position: static; }
+  .game { width: min(100%, (100vh - 78px) * 1.6); min-width: 0; scroll-margin-top: -7.25rem; }
+  .game-hud { padding-block: .3rem; }
+  .game-terminal { width: calc(100% - 1rem); max-height: calc(100% - .5rem); padding: .6rem; }
+  /* Code and answers side by side, so nothing needs scrolling against the clock */
+  .game-terminal { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: .6rem; }
+  .terminal-head, .terminal-track, .terminal-problem { grid-column: 1 / -1; }
+  .terminal-problem { margin-top: .4rem; }
+  .terminal-code { align-self: start; margin: .5rem 0 0; font-size: .68rem; }
+  .terminal-options { align-content: start; gap: .4rem; margin-top: .5rem; }
+  .terminal-option { font-size: .68rem; }
+  .game-prompt { bottom: .5rem; }
+}

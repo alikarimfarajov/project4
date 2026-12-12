@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07001d">
-  <meta name="description" content="Projects by Ali Karim Farajov, including Logic Gates and the Smart Pull-up Bar.">
+  <meta name="description" content="Projects by Ali Karim Farajov, including the Pipeline Progress &amp; Control Deck and the Smart Pull-up Bar.">
   <title>Projects | Ali Karim Farajov</title>
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,6 +24,7 @@
         <a href="about.html">About</a>
         <a href="projects.html" aria-current="page">Projects</a>
         <a href="resume.html">Resume</a>
+        <a href="play.html">Play</a>
         <a class="button" href="#contact">Contact me</a>
       </nav>
     </div>
@@ -33,13 +34,49 @@
     <section class="hero">
       <p class="label">Projects</p>
       <h1>Things I’ve built and tested</h1>
-      <p class="lede">My projects first, then the personal ones I’m building on my own.</p>
+      <p class="lede">My two favourites first, then the rest of my projects.</p>
+    </section>
+
+    <section class="section" id="personal" aria-labelledby="personal-heading">
+      <div class="section-head" data-reveal>
+        <p class="label">My favourites</p>
+        <h2 id="personal-heading">My own personal projects</h2>
+      </div>
+      <div class="stack">
+        <article class="card project" id="control-deck" data-reveal>
+          <div class="project-art"><img src="assets/images/control-deck.svg" alt="Illustration of a desk gadget with five progress LEDs and a button, connected to a laptop" width="800" height="500"></div>
+          <div class="project-body">
+            <p class="label">Embedded engineering + data science</p>
+            <h3>Pipeline Progress &amp; Control Deck</h3>
+            <p>A desk gadget that talks to my laptop over two-way serial and shows how far a script has got. I rely on it for my data science projects, homework and exam preparation.</p>
+            <ul class="features">
+              <li><strong>5-LED progress bar:</strong> lights up at 20, 40, 60, 80 and 100% of a loop, model training epochs or ETL batches.</li>
+              <li><strong>PWM “heartbeat”:</strong> the next LED pulses while a job runs, so I know the script hasn’t silently frozen.</li>
+              <li><strong>Physical Cancel / Acknowledge button:</strong> a tap silences the completion buzzer; holding it while a script runs tells the laptop to stop it cleanly.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="card project project-flip" id="pull-up-bar" data-reveal>
+          <div class="project-body">
+            <p class="label">Embedded engineering</p>
+            <h3>Smart Pull-up Bar</h3>
+            <p>A pull-up bar that counts your reps and stores your records, built mainly to create friendly competition wherever it is installed. People try to beat each other’s records, so they exercise more.</p>
+            <p>The project is almost finished, and people in my building complex are currently testing the prototype.</p>
+            <dl class="specs">
+              <div><dt>Microcontroller</dt><dd>ESP32</dd></div>
+              <div><dt>Display</dt><dd>0.96-inch OLED</dd></div>
+              <div><dt>Storage</dt><dd>PostgreSQL database</dd></div>
+            </dl>
+          </div>
+          <div class="project-art"><img src="assets/images/pull-up-bar.svg" alt="Illustration of a pull-up bar connected to a small screen that counts reps" width="800" height="500" loading="lazy"></div>
+        </article>
+      </div>
     </section>
 
     <section class="section" aria-labelledby="all-heading">
       <div class="section-head" data-reveal>
         <p class="label">Projects 1–4</p>
-        <h2 id="all-heading">My projects</h2>
+        <h2 id="all-heading">More projects</h2>
       </div>
       <article class="card project" id="logic-gates" data-reveal>
         <div class="project-art"><img src="assets/images/logic-gates.svg" alt="Illustration of OR, AND, XOR and NOT gate symbols, each lighting an LED" width="800" height="500"></div>
@@ -55,27 +92,6 @@
         <article class="card card-pad" data-reveal><div class="icon-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div><p class="label">Project 3</p><h3>Robotics</h3><p>Details coming soon.</p></article>
         <article class="card card-pad" data-reveal><div class="icon-tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="4"/><circle cx="18" cy="12" r="4"/><path d="M10 12h4"/></svg></div><p class="label">Project 4</p><h3>Title coming soon</h3><p>Details coming soon.</p></article>
       </div>
-    </section>
-
-    <section class="section" id="personal" aria-labelledby="personal-heading">
-      <div class="section-head" data-reveal>
-        <p class="label">Personal</p>
-        <h2 id="personal-heading">My own personal projects</h2>
-      </div>
-      <article class="card project project-flip" id="pull-up-bar" data-reveal>
-        <div class="project-body">
-          <p class="label">Embedded engineering</p>
-          <h3>Smart Pull-up Bar</h3>
-          <p>It counts your reps automatically, stores them and shows you your results. It has potential for use in competitions.</p>
-          <p>The project is almost finished, and people in my building complex are currently testing the prototype.</p>
-          <dl class="specs">
-            <div><dt>Microcontroller</dt><dd>ESP32</dd></div>
-            <div><dt>Display</dt><dd>0.96-inch OLED</dd></div>
-            <div><dt>Storage</dt><dd>PostgreSQL database</dd></div>
-          </dl>
-        </div>
-        <div class="project-art"><img src="assets/images/pull-up-bar.svg" alt="Illustration of a pull-up bar connected to a small screen that counts reps" width="800" height="500" loading="lazy"></div>
-      </article>
     </section>
 
     <section class="section contact" id="contact" aria-labelledby="contact-heading" data-reveal>
@@ -102,13 +118,15 @@
           <li><a href="about.html">About</a></li>
           <li><a href="projects.html">Projects</a></li>
           <li><a href="resume.html">Resume</a></li>
+          <li><a href="play.html">Play</a></li>
         </ul>
       </nav>
       <div>
         <h2>Projects</h2>
         <ul>
-          <li><a href="projects.html#logic-gates">Logic Gates</a></li>
+          <li><a href="projects.html#control-deck">Control Deck</a></li>
           <li><a href="projects.html#pull-up-bar">Smart Pull-up Bar</a></li>
+          <li><a href="projects.html#logic-gates">Logic Gates</a></li>
         </ul>
       </div>
       <div>

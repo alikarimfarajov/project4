@@ -36,6 +36,12 @@ document.querySelectorAll("[data-year]").forEach((year) => {
 
 document.querySelector("[data-print]")?.addEventListener("click", () => window.print());
 
+/* "Download Resume" in the game links to resume.html?print, which opens the
+   print dialog (with its "Save as PDF" option) straight away. */
+if (document.querySelector("[data-print]") && new URLSearchParams(location.search).has("print")) {
+  window.addEventListener("load", () => window.print());
+}
+
 /* Scroll reveal: only elements below the fold are ever hidden, and they are
    all shown again if the observer does not report back. */
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
