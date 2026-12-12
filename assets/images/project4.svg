@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440">
-  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#18243a"/><stop offset="1" stop-color="#192f3d"/></linearGradient></defs>
-  <rect width="720" height="440" fill="url(#bg)"/><path d="M0 360 720 130M0 430 720 200" stroke="#38bdf8" stroke-width="1" opacity=".12"/>
-  <rect x="171" y="66" width="378" height="295" rx="16" fill="#101821" stroke="#40576a" stroke-width="2"/><rect x="188" y="85" width="344" height="38" rx="7" fill="#202b37"/><circle cx="205" cy="104" r="4" fill="#38bdf8"/>
-  <circle cx="360" cy="197" r="49" fill="#38bdf8" opacity=".14" stroke="#38bdf8" stroke-width="2"/><path d="M339 196h42m-21-21v42" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/>
-  <rect x="244" y="271" width="232" height="10" rx="5" fill="#8b949e" opacity=".4"/><rect x="281" y="296" width="158" height="10" rx="5" fill="#8b949e" opacity=".2"/>
-  <text x="360" y="399" fill="#9baab8" font-family="monospace" font-size="13" text-anchor="middle">PROJECT IMAGE PLACEHOLDER</text>
-</svg>

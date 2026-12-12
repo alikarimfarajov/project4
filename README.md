@@ -1,32 +1,27 @@
-# [My Name] — Personal Portfolio
+# Ali Karim Farajov: Personal Portfolio
 
-A responsive personal portfolio built with semantic HTML, CSS, and vanilla JavaScript. It has no build step or runtime dependencies and can be published directly with GitHub Pages.
+A responsive personal portfolio built with semantic HTML, CSS and vanilla JavaScript. It has no build step and can be published directly with GitHub Pages.
 
 ## Project structure
 
 ```text
 .
 ├── index.html              # Home page
-├── about.html              # Background, skills, and activities
-├── projects.html           # Project write-ups
-├── resume.html             # Printable resume summary
-├── css/
-│   └── style.css           # Shared theme, layout, and responsive styles
-├── js/
-│   └── main.js             # Mobile menu, current year, and print action
-└── assets/
-    └── images/             # Local SVG artwork placeholders
+├── about.html              # Background, path, skills, how I work, experience
+├── projects.html           # Projects 1–4 and personal projects
+├── resume.html             # Printable resume
+├── css/style.css           # Theme, layout, responsive and print styles
+├── js/main.js              # Mobile menu, footer year, printing, scroll reveal
+└── assets/images/          # Compressed photos, project artwork and favicon
 ```
 
-## Personalize it
+The header and footer are repeated in each HTML file, so change them in all four.
 
-Search the HTML files for bracketed prompts such as `[My Name]`, `[My University/School]`, or `[Title of Project 1]` and replace them with accurate details. Update `YOUR-USERNAME`, `YOUR-REPO`, and `YOUR-EMAIL@example.com` in the social and contact links.
+## Adding project details
 
-The images in `assets/images/` are local SVG placeholders, so they load without extra downloads. Replace `profile.svg`, `project1.svg`, `hour-of-code.svg`, `robotics.svg`, and `project4.svg` with your own images, then update the corresponding `src` values in the HTML. You can use names such as `profile.jpg`, `project1.png`, `hour-of-code.png`, `robotics.png`, and `project4.png` if preferred.
+In `projects.html`, search for `coming soon` to find the projects that still need a title or description.
 
 ## View locally
-
-Open `index.html` in a browser, or start a simple local server in this folder:
 
 ```sh
 python3 -m http.server 8000
@@ -36,15 +31,13 @@ Then visit <http://localhost:8000>.
 
 ## Publish with GitHub Pages
 
-1. Push the project files to the root of a GitHub repository.
-2. In the repository, open **Settings → Pages**.
-3. Choose **Deploy from a branch**, select the branch (usually `main`) and `/ (root)`, then save.
-4. Open the published Pages URL after deployment finishes.
+1. Push the files to the root of a GitHub repository.
+2. Open **Settings → Pages**.
+3. Choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
 
-All internal links and asset paths are relative, so they work from a repository subpath such as `username.github.io/repo-name/`.
+All internal links and asset paths are relative, so they also work from a repository subpath.
 
-## Technologies
+## Notes
 
-- HTML5 for semantic page structure and accessible navigation
-- CSS for the dark theme, responsive layouts, and print styling
-- Vanilla JavaScript for the mobile menu, current year, and resume print action
+- The font is [Sora](https://fonts.google.com/specimen/Sora), loaded from Google Fonts, with system fonts as a fallback.
+- Scroll animations are skipped when reduced motion is on, and content stays visible if JavaScript doesn't run.
